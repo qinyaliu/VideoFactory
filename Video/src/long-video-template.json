@@ -1,0 +1,70 @@
+{
+  "title": "How an Idea Becomes a Finished Video",
+  "targetDurationSeconds": 180,
+  "narrator": "funny overthinker",
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Making a video sounds like a straight line: idea, script, voice, visuals, done. I made a five-bar chart to keep track. It says there are five steps. I have checked it four times, so apparently there are six. Let's follow one idea through the process and see where we can stop checking whether the process is still working.",
+      "mood": "normal",
+      "visual": {
+        "type": "ideaCloud",
+        "headline": "One idea. Five steps. Many extra checks.",
+        "elements": ["idea", "question marks", "video"]
+      }
+    },
+    {
+      "id": "prompt",
+      "narration": "First, we turn the idea into a prompt. A useful prompt explains what the video is about, who it is for, and what the viewer should understand by the end. \"Make a video about plants\" gives the writer a very large garden to wander around in. \"Explain how a houseplant uses light, for a beginner, in three clear steps\" gives the idea somewhere to grow. We can also set the tone: friendly, funny, serious, or reassuring. The prompt is a small plan, not a magic spell. Though I did check it twice in case it was a magic spell.",
+      "mood": "normal",
+      "visual": {
+        "type": "promptCard",
+        "lines": ["Topic", "Audience", "Purpose", "Tone"]
+      }
+    },
+    {
+      "id": "script",
+      "narration": "Next comes the script. It needs a beginning that gives people a reason to stay, a clear explanation in the middle, and an ending that ties the ideas together. Each section should do one job. If a fact, joke, or side story does not help explain the topic, it can wait for another video. This is the point where we review the wording, check any important numbers, and fix anything that sounds confusing when read aloud. Once the script is approved, we keep it as the source for the voice and scenes, so the video is not improvising a new message halfway through.",
+      "mood": "normal",
+      "visual": {
+        "type": "storyboard",
+        "cards": ["Hook", "Explanation", "Example", "Ending"]
+      }
+    },
+    {
+      "id": "voice",
+      "narration": "After the script is ready, we make the voice track. A steady narrator helps the whole series feel connected. We listen for awkward pauses, names that sound odd, or sentences that are difficult to say. A sentence can look perfectly polite on a screen and still turn into a tongue-twisting obstacle course when spoken. If we find a problem, we edit the script and generate the voice again. That is much easier than discovering the problem after all the scenes have been arranged and the character has already emotionally committed to the original sentence.",
+      "mood": "normal",
+      "visual": {
+        "type": "voiceWaveform",
+        "showCharacter": true
+      }
+    },
+    {
+      "id": "chart",
+      "narration": "Now each part of the script gets a visual that helps explain it. A prompt can become a card with three fields. A sequence of ideas can become moving storyboard panels. A voice section can show the sound wave while the character speaks. A chart belongs where numbers make the point clearer. For this demo, the five bars represent the steps from prompt to finished video. Their values are illustrative markers, not research findings. The scenes should change as the explanation changes, so viewers see a new idea, movement, or example instead of watching one chart stay on screen for the entire video. The character can react too, especially when it is time to check the chart one more time.",
+      "mood": "sad",
+      "visual": {
+        "type": "barChart",
+        "title": "Five stages from idea to video",
+        "dataNote": "Illustrative stage markers",
+        "bars": [
+          { "label": "Prompt", "value": 10 },
+          { "label": "Script", "value": 30 },
+          { "label": "Voice", "value": 50 },
+          { "label": "Visuals", "value": 70 },
+          { "label": "Finished", "value": 100 }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "narration": "Finally, we put the scenes, voice, captions, and music together. We preview the full video and check that the audio finishes, the words are readable, the scenes change at the right moments, and the charts match the script. Then we save the finished MP4 with a clear filename. We can make corrections before rendering again. Or we can say it is ready, close the checklist, and let the next idea have its turn.",
+      "mood": "normal",
+      "visual": {
+        "type": "videoAssembly",
+        "cards": ["Script", "Voice", "Scenes", "Finished"]
+      }
+    }
+  ]
+}

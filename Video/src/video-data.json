@@ -1,0 +1,12 @@
+{
+  "title": "The Idea Gets a Video (Eventually)",
+  "narration": "An idea starts as a prompt. I turn it into a script, add a voice, and build the visuals. It's finished. I could stop here, but perhaps I should check everything I already checked.",
+  "emotion": "normal",
+  "bars": [
+    { "label": "Prompt", "value": 10 },
+    { "label": "Script", "value": 30 },
+    { "label": "Voice", "value": 50 },
+    { "label": "Visuals", "value": 70 },
+    { "label": "Finished", "value": 100 }
+  ]
+}

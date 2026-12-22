@@ -1,0 +1,43 @@
+# JavaScript dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+pyvenv.cfg
+
+# Python environment folders inside Voice
+Voice/include/
+Voice/lib/
+Voice/scripts/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded AI models
+Models/
+Ollama/
+Voice/kokoromodels/
+*.onnx
+*.bin
+
+# Generated files
+cache/
+Output/
+*.wav
+*.mp4
+
+# Local installers
+OllamaSetup.exe
+PortableGit*.exe
+
+# Git internals
+.git/

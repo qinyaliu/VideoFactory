@@ -1,0 +1,637 @@
+{
+  "title": "The Odds of Sharing an Elevator",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "question",
+      "beats": [
+        {
+          "id": "elevator-s1-01",
+          "narration": "You step into the elevator—and there’s your boss.",
+          "visualType": "elevatorScene",
+          "description": "Introduce the elevator encounter with three glowing cards.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-02",
+          "narration": "Or your neighbor.",
+          "visualType": "elevatorScene",
+          "description": "Hold the three encounter cards.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-03",
+          "narration": "How likely is that to happen?",
+          "visualType": "elevatorScene",
+          "description": "Emphasize the whole encounter.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-04",
+          "narration": "At first, it sounds like a simple probability question.",
+          "visualType": "elevatorScene",
+          "description": "Keep the encounter cards visible.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-05",
+          "narration": "Just compare the time you spend waiting with the time in the workday, right?",
+          "visualType": "elevatorScene",
+          "description": "Emphasize the full setup before the complication.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-06",
+          "narration": "Not quite.",
+          "visualType": "elevatorScene",
+          "description": "Hold the encounter cards for the transition.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s1-07",
+          "narration": "The tricky part is deciding what counts as a chance to meet.",
+          "visualType": "elevatorScene",
+          "description": "Emphasize the elevator as the shared place.",
+          "visualData": {
+            "labels": [
+              "YOU",
+              "ELEVATOR",
+              "BOSS"
+            ],
+            "focusLabel": "ELEVATOR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "simple-model",
+      "beats": [
+        {
+          "id": "elevator-s2-01",
+          "narration": "Let’s start with a deliberately simple picture.",
+          "visualType": "promptFields",
+          "description": "Reveal the four timing and trip fields.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s2-02",
+          "narration": "Imagine you and your neighbor each take the elevator once during the same two-hour stretch.",
+          "visualType": "promptFields",
+          "description": "Emphasize both sets of trips.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s2-03",
+          "narration": "Each person’s trip time is unpredictable and equally likely to happen at any point in those two hours.",
+          "visualType": "promptFields",
+          "description": "Highlight the two-hour time window.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "TIME WINDOW"
+          }
+        },
+        {
+          "id": "elevator-s2-04",
+          "narration": "Now define a window of time that could lead to sharing the ride.",
+          "visualType": "promptFields",
+          "description": "Focus on the timing window.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "TIME WINDOW"
+          }
+        },
+        {
+          "id": "elevator-s2-05",
+          "narration": "Call that window w.",
+          "visualType": "promptFields",
+          "description": "Keep the timing-window field highlighted.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "TIME WINDOW"
+          }
+        },
+        {
+          "id": "elevator-s2-06",
+          "narration": "It depends on the elevator and what we mean by “together”—waiting at the same floor, boarding the same car, or actually riding in it at the same time.",
+          "visualType": "promptFields",
+          "description": "Highlight what counts as a shared ride.",
+          "visualData": {
+            "labels": [
+              "TIME WINDOW",
+              "YOUR TRIPS",
+              "THEIR TRIPS",
+              "SHARED RIDE"
+            ],
+            "focusLabel": "SHARED RIDE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "random-trip-times",
+      "beats": [
+        {
+          "id": "elevator-s3-01",
+          "narration": "If your trip happens at some time, your neighbor’s trip could happen a little before or a little after and still fall within that window.",
+          "visualType": "storyboard",
+          "description": "Emphasize the overlap between the two trips.",
+          "visualData": {
+            "labels": [
+              "THEIR TRIP",
+              "YOUR TRIP",
+              "OVERLAP"
+            ],
+            "focusLabel": "OVERLAP"
+          }
+        },
+        {
+          "id": "elevator-s3-02",
+          "narration": "For a two-hour period, call its length T.",
+          "visualType": "storyboard",
+          "description": "Hold the trip-overlap panels.",
+          "visualData": {
+            "labels": [
+              "THEIR TRIP",
+              "YOUR TRIP",
+              "OVERLAP"
+            ],
+            "focusLabel": "OVERLAP"
+          }
+        },
+        {
+          "id": "elevator-s3-03",
+          "narration": "If a difference of up to w minutes in either direction counts, the chance for one trip each is approximately two times w, divided by T—when w is small compared with the full period.",
+          "visualType": "storyboard",
+          "description": "Focus on the overlap window as the approximation is explained.",
+          "visualData": {
+            "labels": [
+              "THEIR TRIP",
+              "YOUR TRIP",
+              "OVERLAP"
+            ],
+            "focusLabel": "OVERLAP"
+          }
+        },
+        {
+          "id": "elevator-s3-04",
+          "narration": "More exactly, under this simple model, it’s two times w over T, minus w squared over T squared.",
+          "visualType": "storyboard",
+          "description": "Hold the overlap panel while the exact expression is spoken.",
+          "visualData": {
+            "labels": [
+              "THEIR TRIP",
+              "YOUR TRIP",
+              "OVERLAP"
+            ],
+            "focusLabel": "OVERLAP"
+          }
+        },
+        {
+          "id": "elevator-s3-05",
+          "narration": "That small correction accounts for the edges of the two-hour window, where there’s less time available on one side.",
+          "visualType": "storyboard",
+          "description": "Emphasize the overlap near the edge of the time window.",
+          "visualData": {
+            "labels": [
+              "THEIR TRIP",
+              "YOUR TRIP",
+              "OVERLAP"
+            ],
+            "focusLabel": "OVERLAP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elevator-complications",
+      "beats": [
+        {
+          "id": "elevator-s4-01",
+          "narration": "But being near the elevator at the same time doesn’t guarantee you share a ride.",
+          "visualType": "processFlow",
+          "description": "Introduce the steps between arriving and sharing a ride.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s4-02",
+          "narration": "Your neighbor might arrive as the car is leaving.",
+          "visualType": "processFlow",
+          "description": "Highlight arrival timing.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "ARRIVE"
+          }
+        },
+        {
+          "id": "elevator-s4-03",
+          "narration": "You might board while they’re still waiting.",
+          "visualType": "processFlow",
+          "description": "Highlight waiting and boarding.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "BOARD"
+          }
+        },
+        {
+          "id": "elevator-s4-04",
+          "narration": "The car might be going the wrong way, or stop at one floor but not the other.",
+          "visualType": "processFlow",
+          "description": "Highlight the ride conditions.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "RIDE"
+          }
+        },
+        {
+          "id": "elevator-s4-05",
+          "narration": "So w isn’t automatically the time you spend waiting.",
+          "visualType": "processFlow",
+          "description": "Emphasize that waiting time alone is not the full window.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "WAIT"
+          }
+        },
+        {
+          "id": "elevator-s4-06",
+          "narration": "It’s the effective timing window that actually lets both people board the same car.",
+          "visualType": "processFlow",
+          "description": "Highlight the boarding step.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "BOARD"
+          }
+        },
+        {
+          "id": "elevator-s4-07",
+          "narration": "In a real building, that depends on the floor, direction, elevator schedule, and other calls.",
+          "visualType": "processFlow",
+          "description": "Hold all four steps while listing the real-world factors.",
+          "visualData": {
+            "labels": [
+              "ARRIVE",
+              "WAIT",
+              "BOARD",
+              "RIDE"
+            ],
+            "focusLabel": "all"
+          }
+        }
+      ]
+    },
+    {
+      "id": "more-trips",
+      "beats": [
+        {
+          "id": "elevator-s5-01",
+          "narration": "If you each take several trips, there are more possible pairs of trips—and more chances to cross paths.",
+          "visualType": "barChart",
+          "description": "Show possible trip pairs increasing; these are opportunities, not encounter probabilities.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "MORE PAIRS"
+          }
+        },
+        {
+          "id": "elevator-s5-02",
+          "narration": "A quick estimate can multiply the number of trips each person takes by the chance for one pair.",
+          "visualType": "barChart",
+          "description": "Highlight the trip-count comparison.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "MORE TRIPS"
+          }
+        },
+        {
+          "id": "elevator-s5-03",
+          "narration": "But that’s only a rough approximation.",
+          "visualType": "barChart",
+          "description": "Emphasize that the chart is an estimate.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "1 CHANCE"
+          }
+        },
+        {
+          "id": "elevator-s5-04",
+          "narration": "The same trip can be part of several pairs, so simply adding all the chances can count the same possible encounter more than once.",
+          "visualType": "barChart",
+          "description": "Highlight the many-pairs bar and explain the overlap.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "MORE PAIRS"
+          }
+        },
+        {
+          "id": "elevator-s5-05",
+          "narration": "For a better estimate, use observed experience.",
+          "visualType": "barChart",
+          "description": "Shift attention back to a single observed chance.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "1 CHANCE"
+          }
+        },
+        {
+          "id": "elevator-s5-06",
+          "narration": "If you’ve shared the elevator about once in every hundred of your trips, that’s a useful starting estimate for your own routine.",
+          "visualType": "barChart",
+          "description": "Focus on the observed one-in-a-hundred rate.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "1 CHANCE"
+          }
+        },
+        {
+          "id": "elevator-s5-07",
+          "narration": "With six trips, and assuming each trip has the same independent one-percent chance, the chance of at least one encounter is about six percent—not thirty-six percent.",
+          "visualType": "barChart",
+          "description": "Highlight the one-chance bar to distinguish probability from the number of possible pairs.",
+          "visualData": {
+            "title": "More opportunities",
+            "bars": [
+              {
+                "label": "1 CHANCE",
+                "value": 1
+              },
+              {
+                "label": "MORE TRIPS",
+                "value": 6
+              },
+              {
+                "label": "MORE PAIRS",
+                "value": 36
+              }
+            ],
+            "focusLabel": "1 CHANCE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "beats": [
+        {
+          "id": "elevator-s6-01",
+          "narration": "The practical method is simple: count how often each person rides, estimate the timing window that could actually put you in the same car, and compare it with the time period you’re considering.",
+          "visualType": "checks",
+          "description": "Reveal the three practical steps.",
+          "visualData": {
+            "labels": [
+              "COUNT TRIPS",
+              "ESTIMATE THE WINDOW",
+              "USE REAL OBSERVATIONS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s6-02",
+          "narration": "Treat the result as a rough estimate, then adjust it with what you observe.",
+          "visualType": "checks",
+          "description": "Hold the three practical steps.",
+          "visualData": {
+            "labels": [
+              "COUNT TRIPS",
+              "ESTIMATE THE WINDOW",
+              "USE REAL OBSERVATIONS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s6-03",
+          "narration": "The assumptions matter more than the arithmetic.",
+          "visualType": "checks",
+          "description": "Keep the takeaway checklist visible.",
+          "visualData": {
+            "labels": [
+              "COUNT TRIPS",
+              "ESTIMATE THE WINDOW",
+              "USE REAL OBSERVATIONS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s6-04",
+          "narration": "And the same idea works beyond elevators: neighbors crossing in a lobby, people arriving at the gym, or visitors sharing a waiting room.",
+          "visualType": "checks",
+          "description": "Hold the checklist as the examples are given.",
+          "visualData": {
+            "labels": [
+              "COUNT TRIPS",
+              "ESTIMATE THE WINDOW",
+              "USE REAL OBSERVATIONS"
+            ],
+            "focusLabel": "all"
+          }
+        },
+        {
+          "id": "elevator-s6-05",
+          "narration": "When two unpredictable routines overlap in a shared place, a small timing window can help you estimate how often a chance encounter might happen.",
+          "visualType": "checks",
+          "description": "End on the complete takeaway.",
+          "visualData": {
+            "labels": [
+              "COUNT TRIPS",
+              "ESTIMATE THE WINDOW",
+              "USE REAL OBSERVATIONS"
+            ],
+            "focusLabel": "all"
+          }
+        }
+      ]
+    }
+  ]
+}

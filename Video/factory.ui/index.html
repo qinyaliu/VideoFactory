@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Factory</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color: #24323a; background: #f4f3ee; }
+    body { margin: 0; }
+    header { padding: 18px 28px; background: #24323a; color: white; }
+    h1, h2, h3, p { margin-top: 0; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px; }
+    section { background: white; padding: 20px; border-radius: 14px; box-shadow: 0 4px 16px #24323a18; }
+    textarea, input { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #c8cece; border-radius: 8px; font: inherit; }
+    textarea { min-height: 180px; resize: vertical; }
+    button { border: 0; border-radius: 8px; padding: 11px 16px; background: #258d7d; color: white; font-weight: 700; cursor: pointer; margin: 8px 6px 8px 0; }
+    button:disabled { background: #9eaaa8; cursor: default; }
+    .scene { border-top: 1px solid #dce1df; padding-top: 16px; margin-top: 16px; }
+    .beat { background: #f4f7f6; padding: 12px; border-radius: 9px; margin: 10px 0; }
+    .beat label, .field label { display: block; font-size: 13px; font-weight: 700; margin: 9px 0 5px; }
+    .beat textarea { min-height: 65px; }
+    iframe { width: 100%; height: 520px; border: 0; background: #eee; border-radius: 8px; }
+    #status { min-height: 24px; color: #52625f; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>Video Factory</h1><div>Review the script and animation plan, then make your video.</div></header>
+
+  <main>
+    <section>
+      <h2>1. Load the approved plan</h2>
+      <p>Paste the script and visual-beat plan from ChatGPT here.</p>
+      <textarea id="planJson" placeholder="Paste the complete plan JSON here"></textarea>
+      <button id="loadButton">Load plan for review</button>
+      <div id="review"></div>
+      <button id="makeButton" disabled>Make voice and video</button>
+      <div id="status"></div>
+    </section>
+
+    <section>
+      <h2>2. Preview</h2>
+    <iframe src="http://localhost:3000/SentencePreview" title="Remotion preview"></iframe>
+      <p>The preview will appear here when the local video service is running.</p>
+      <video id="finishedVideo" controls style="width:100%; display:none;"></video>
+    </section>
+  </main>
+
+  <script>
+    let plan = null;
+    const review = document.getElementById("review");
+    const status = document.getElementById("status");
+    const makeButton = document.getElementById("makeButton");
+
+    document.getElementById("loadButton").addEventListener("click", () => {
+      try {
+        plan = JSON.parse(document.getElementById("planJson").value);
+        if (!plan.title || !Array.isArray(plan.scenes)) {
+          throw new Error("The plan needs a title and a scenes list.");
+        }
+        showPlan();
+        makeButton.disabled = false;
+        status.textContent = "Plan loaded. Review or edit the fields below.";
+      } catch (error) {
+        status.textContent = "Could not read the plan: " + error.message;
+      }
+    });
+
+    function showPlan() {
+      review.replaceChildren();
+      const title = document.createElement("h2");
+      title.textContent = plan.title;
+      review.appendChild(title);
+
+      plan.scenes.forEach((scene, sceneIndex) => {
+        const card = document.createElement("div");
+        card.className = "scene";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Scene " + (sceneIndex + 1) + ": " + scene.id;
+        card.appendChild(heading);
+
+        const beats = Array.isArray(scene.beats) ? scene.beats : [];
+        if (beats.length === 0) {
+          const note = document.createElement("p");
+          note.textContent = "This scene has no visual beats yet.";
+          card.appendChild(note);
+        }
+
+        beats.forEach((beat, beatIndex) => {
+          const beatCard = document.createElement("div");
+          beatCard.className = "beat";
+          const beatTitle = document.createElement("strong");
+          beatTitle.textContent = "Beat " + (beatIndex + 1);
+          addField(
+            beatCard,
+            "Narration sentence",
+            beat.narration || "",
+            value => { beat.narration = value; },
+            true
+            );
+          beatCard.appendChild(beatTitle);
+
+          addField(beatCard, "Visual type", beat.visualType || "", value => { beat.visualType = value; });
+          addField(beatCard, "What happens", beat.description || "", value => { beat.description = value; }, true);
+          card.appendChild(beatCard);
+        });
+
+        review.appendChild(card);
+      });
+    }
+
+    function addField(parent, labelText, initialValue, onChange, multiline = false, type = "text") {
+      const label = document.createElement("label");
+      label.textContent = labelText;
+      parent.appendChild(label);
+      const field = document.createElement(multiline ? "textarea" : "input");
+      if (!multiline) field.type = type;
+      field.value = initialValue;
+      field.addEventListener("input", () => onChange(field.value));
+      parent.appendChild(field);
+    }
+
+   let lastDisplayedState = "";
+
+async function pollStatus() {
+  try {
+    const response = await fetch("/api/status");
+    const result = await response.json();
+
+    status.textContent = result.error
+      ? result.message + " " + result.error
+      : result.message;
+
+    makeButton.disabled = result.producing || !plan;
+
+    if (result.state === "complete" && lastDisplayedState !== "complete") {
+      const video = document.getElementById("finishedVideo");
+      video.src = "/api/video?time=" + Date.now();
+      video.style.display = "block";
+      video.load();
+    }
+
+    lastDisplayedState = result.state;
+  } catch {
+    status.textContent = "Waiting for the local video service…";
+  }
+}
+
+makeButton.addEventListener("click", async () => {
+  makeButton.disabled = true;
+  lastDisplayedState = "starting";
+  status.textContent = "Starting production…";
+
+  try {
+    const response = await fetch("/api/produce", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(plan),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not start production.");
+    await pollStatus();
+  } catch (error) {
+    status.textContent = error.message;
+    makeButton.disabled = false;
+  }
+});
+
+pollStatus();
+setInterval(pollStatus, 1500);
+  </script>
+</body>
+</html>
