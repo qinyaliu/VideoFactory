@@ -71,3 +71,19 @@ Every scene must contain at least one beat. Each beat includes a unique ID, narr
 
 - Integrate AI-assisted script and JSON generation into the interface.
 - Expand visual templates and customization options.
+
+## Screenshots
+
+### VideoFactory Interface
+
+![VideoFactory Interface](https://raw.githubusercontent.com/qinyaliu/VideoFactory/main/Screenshot%202026-12-22%20193653.png)
+
+### Script and Scene Review
+
+![Script and Scene Review](https://raw.githubusercontent.com/qinyaliu/VideoFactory/main/Screenshot%202026-12-22%20205437.png)
+
+### Video Preview
+
+![Video Preview](https://raw.githubusercontent.com/qinyaliu/VideoFactory/main/Screenshot%202026-12-22%20211045.png)
+
+![Video Preview](https://raw.githubusercontent.com/qinyaliu/VideoFactory/main/Screenshot%202026-12-22%20211101.png)
